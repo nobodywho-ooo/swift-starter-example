@@ -26,8 +26,8 @@ final class AiService {
     private(set) var visionHearingChat: Chat?
     private(set) var encoder: Encoder?
     private(set) var crossEncoder: CrossEncoder?
-    private(set) var tts: Tts?
-    private(set) var stt: STT?
+    private(set) var tts: TextToSpeech?
+    private(set) var stt: SpeechToText?
 
     private enum Slot: Hashable {
         case chat, toolCallingChat, visionHearingChat, encoder, crossEncoder, tts, stt
@@ -192,7 +192,7 @@ final class AiService {
         ttsState = .loading
 
         do {
-            tts = try await Tts.load(
+            tts = try await TextToSpeech.load(
                 source: source,
                 voice: voice,
                 language: language
@@ -216,11 +216,13 @@ final class AiService {
         sttState = .loading
 
         do {
-            // `STT.init` is synchronous and may download the model on first use,
-            // so build it off the main actor to keep the UI responsive.
-            stt = try await Task.detached(priority: .userInitiated) {
-                try STT(source: source, language: language, quantization: quantization)
-            }.value
+            // `SpeechToText.load` is async and downloads the model on first use
+            // off the main actor, keeping the UI responsive.
+            stt = try await SpeechToText.load(
+                source: source,
+                language: language,
+                quantization: quantization
+            )
             sttState = .ready
         } catch {
             sttState = .error(error.localizedDescription)

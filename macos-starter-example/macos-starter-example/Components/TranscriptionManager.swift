@@ -127,7 +127,7 @@ final class TranscriptionManager {
 
     // MARK: - Model
 
-    private func loadStt() async throws -> STT {
+    private func loadStt() async throws -> SpeechToText {
         if let stt = AiService.shared.stt { return stt }
         await AiService.shared.loadStt()
         guard let stt = AiService.shared.stt else {

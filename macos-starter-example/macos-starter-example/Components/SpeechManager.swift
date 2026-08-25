@@ -61,7 +61,7 @@ final class SpeechManager {
         }
     }
 
-    private func loadTts() async throws -> Tts {
+    private func loadTts() async throws -> TextToSpeech {
         if let tts = AiService.shared.tts { return tts }
         await AiService.shared.loadTts()
         guard let tts = AiService.shared.tts else {
