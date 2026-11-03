@@ -19,6 +19,7 @@ You can find NobodyWho in the Swift Package Index [here](https://swiftpackageind
 - **Embeddings & RAG** — semantic search with an embedding model and cross-encoder reranker
 - **Speech to Text** — transcribe audio into text (STT)
 - **Text to Speech** — generate natural-sounding speech from text (TTS)
+- **Classify** - scores predefined answers instead of generating text with Laya decision model
 
 ## Getting Started
 

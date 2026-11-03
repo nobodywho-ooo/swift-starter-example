@@ -362,7 +362,7 @@
 			repositoryURL = "https://github.com/nobodywho-ooo/nobodywho-swift";
 			requirement = {
 				kind = upToNextMajorVersion;
-				minimumVersion = 5.0.0;
+				minimumVersion = 6.0.0;
 			};
 		};
 /* End XCRemoteSwiftPackageReference section */

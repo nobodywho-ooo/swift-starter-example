@@ -20,6 +20,7 @@ final class AiService {
     private(set) var crossEncoderState: ModelState = .notLoaded
     private(set) var ttsState: ModelState = .notLoaded
     private(set) var sttState: ModelState = .notLoaded
+    private(set) var decisionState: ModelState = .notLoaded
 
     private(set) var chat: Chat?
     private(set) var toolCallingChat: Chat?
@@ -28,9 +29,10 @@ final class AiService {
     private(set) var crossEncoder: CrossEncoder?
     private(set) var tts: TextToSpeech?
     private(set) var stt: SpeechToText?
+    private(set) var decision: Decision?
 
     private enum Slot: Hashable {
-        case chat, toolCallingChat, visionHearingChat, encoder, crossEncoder, tts, stt
+        case chat, toolCallingChat, visionHearingChat, encoder, crossEncoder, tts, stt, decision
     }
 
     private var loading: Set<Slot> = []
@@ -216,8 +218,6 @@ final class AiService {
         sttState = .loading
 
         do {
-            // `SpeechToText.load` is async and downloads the model on first use
-            // off the main actor, keeping the UI responsive.
             stt = try await SpeechToText.load(
                 source: source,
                 language: language,
@@ -231,6 +231,30 @@ final class AiService {
         loading.remove(.stt)
     }
 
+    // MARK: - Decision
+
+    func loadDecision(
+        modelPath: String = "hf://ggml-org/Laya-GGUF/Laya-Q8_0.gguf",
+        useGpu: Bool = true,
+        contextSize: UInt32 = 1024
+    ) async {
+        guard decisionState != .ready, loading.insert(.decision).inserted else { return }
+        decisionState = .loading
+
+        do {
+            decision = try await Decision.fromPath(
+                modelPath: modelPath,
+                useGpu: useGpu,
+                contextSize: contextSize
+            )
+            decisionState = .ready
+        } catch {
+            decisionState = .error(error.localizedDescription)
+        }
+
+        loading.remove(.decision)
+    }
+
     // MARK: - Dispose
 
     func dispose() {
@@ -241,6 +265,7 @@ final class AiService {
         crossEncoder = nil
         tts = nil
         stt = nil
+        decision = nil
         loading.removeAll()
         chatState = .notLoaded
         toolCallingChatState = .notLoaded
@@ -249,6 +274,7 @@ final class AiService {
         crossEncoderState = .notLoaded
         ttsState = .notLoaded
         sttState = .notLoaded
+        decisionState = .notLoaded
     }
 
     // MARK: - Helpers

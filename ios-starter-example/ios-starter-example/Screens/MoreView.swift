@@ -46,6 +46,15 @@ struct MoreView: View {
                 ) {
                     path.append("rag")
                 }
+
+                ListItem(
+                    title: "Decision",
+                    subtitle: "Get insights from a diary entry with a decision model",
+                    iconName: "arrow.triangle.branch",
+                    iconBackgroundColor: .indigo
+                ) {
+                    path.append("decision")
+                }
                 .listRowSeparator(.hidden, edges: .bottom)
             }
             .listStyle(.plain)
@@ -56,14 +65,16 @@ struct MoreView: View {
                     EmbeddingsView()
                 case "rag":
                     RagView()
+                case "decision":
+                    DecisionView()
                 default:
                     EmptyView()
                 }
             }
             .onAppear {
                 Task { await aiService.loadEncoder() }
-                Task { await aiService.loadCrossEncoder() }
-            }
+                Task { await aiService.loadCrossEncoder() } 
+                }
         }
     }
 }

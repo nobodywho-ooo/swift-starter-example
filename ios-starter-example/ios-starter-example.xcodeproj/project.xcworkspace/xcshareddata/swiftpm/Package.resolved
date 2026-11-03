@@ -15,8 +15,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/nobodywho-ooo/nobodywho-swift",
       "state" : {
-        "revision" : "872dc7019ea5fb8c2eea416c490b32c5244264b1",
-        "version" : "5.0.0"
+        "revision" : "4cd76958a3e619dd6282677d99142bdc372e7ff5",
+        "version" : "6.0.0"
       }
     },
     {

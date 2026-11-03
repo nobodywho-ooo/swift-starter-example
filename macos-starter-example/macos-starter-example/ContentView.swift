@@ -6,6 +6,7 @@ enum SidebarItem: String, CaseIterable, Identifiable {
     case audio = "Audio"
     case embeddings = "Embeddings"
     case rag = "RAG"
+    case decision = "Decision"
 
     var id: String { rawValue }
 
@@ -16,6 +17,7 @@ enum SidebarItem: String, CaseIterable, Identifiable {
         case .audio: "waveform"
         case .embeddings: "cube"
         case .rag: "magnifyingglass"
+        case .decision: "arrow.triangle.branch"
         }
     }
 }
@@ -62,6 +64,8 @@ struct ContentView: View {
                 }
             case .rag:
                 RagLoadingContainer()
+            case .decision:
+                DecisionView()
             case nil:
                 Text("Select an item from the sidebar")
                     .foregroundStyle(.secondary)
