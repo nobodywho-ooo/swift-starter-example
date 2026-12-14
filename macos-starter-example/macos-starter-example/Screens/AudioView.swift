@@ -44,7 +44,7 @@ struct AudioView: View {
             Prompt.audio(audioPath),
         ])
         do {
-            let stream = try chat.ask(prompt)
+            let stream = try await chat.ask(prompt)
             for try await token in stream {
                 result += token
             }

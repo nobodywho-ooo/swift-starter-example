@@ -1,36 +1,14 @@
-import LLMStream
 import SwiftUI
+import Textual
 
 struct MarkdownTextView: View {
     let text: String
 
-    @Environment(\.colorScheme) private var colorScheme
-
     var body: some View {
-        let textColor: Color = colorScheme == .dark ? .white : .black
-        let tableHeaderBackgroundColor: Color = colorScheme == .dark
-        ? Color(white: 0.2)
-        : Color(red: 0.93, green: 0.93, blue: 0.93)
-        
-        LLMStreamView(
-            text: text,
-            configuration: LLMStreamConfiguration(
-                font: FontConfiguration(size: 16.0),
-                colors: ColorConfiguration(
-                    textColor: textColor,
-                    backgroundColor: .clear,
-                    tableHeaderBackgroundColor: tableHeaderBackgroundColor,
-                    tableBorderColor: Color.gray.opacity(0.3),
-                    theoremBorderColor: Color.gray,
-                    proofBorderColor: Color.gray
-                )
-            )
-        ) { url in
-            if let url = URL(string: url) {
-                UIApplication.shared.open(url)
-            }
-        }
-        .id(colorScheme)
+        StructuredText(markdown: text)
+            .font(.system(size: 16))
+            .textual.textSelection(.enabled)
+            .frame(maxWidth: .infinity, alignment: .leading)
     }
 }
 

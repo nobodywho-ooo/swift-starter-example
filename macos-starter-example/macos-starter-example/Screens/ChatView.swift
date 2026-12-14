@@ -81,7 +81,7 @@ struct ChatView: View {
             let prompt = Prompt([Prompt.text(userInput)])
 
             do {
-                let stream = try chat.ask(prompt)
+                let stream = try await chat.ask(prompt)
                 for try await token in stream {
                     if Task.isCancelled { break }
                     accumulated += token

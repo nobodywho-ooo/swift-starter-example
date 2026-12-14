@@ -1,24 +1,14 @@
-import LLMStream
 import SwiftUI
+import Textual
 
 struct MarkdownTextView: View {
     let text: String
 
     var body: some View {
-        LLMStreamView(
-            text: text,
-            configuration: LLMStreamConfiguration(
-                font: FontConfiguration(size: 14.0),
-                colors: ColorConfiguration(
-                    textColor: Color(nsColor: .labelColor.usingColorSpace(.sRGB) ?? .labelColor),
-                    backgroundColor: .clear,
-                    tableHeaderBackgroundColor: Color(red: 0.93, green: 0.93, blue: 0.93),
-                    tableBorderColor: Color.gray.opacity(0.3),
-                    theoremBorderColor: Color.gray,
-                    proofBorderColor: Color.gray
-                )
-            )
-        )
+        StructuredText(markdown: text)
+            .font(.system(size: 14))
+            .textual.textSelection(.enabled)
+            .frame(maxWidth: .infinity, alignment: .leading)
     }
 }
 

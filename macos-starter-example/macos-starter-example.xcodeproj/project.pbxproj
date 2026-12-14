@@ -7,7 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		5377D7322FB46CAD0081091F /* LLMStream in Frameworks */ = {isa = PBXBuildFile; productRef = 5377D7312FB46CAD0081091F /* LLMStream */; };
+		5377D7322FB46CAD0081091F /* Textual in Frameworks */ = {isa = PBXBuildFile; productRef = 5377D7312FB46CAD0081091F /* Textual */; };
 		53BA5FA62FA8C8BF00E1B183 /* NobodyWho in Frameworks */ = {isa = PBXBuildFile; productRef = 53BA5FA52FA8C8BF00E1B183 /* NobodyWho */; };
 /* End PBXBuildFile section */
 
@@ -28,7 +28,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				5377D7322FB46CAD0081091F /* LLMStream in Frameworks */,
+				5377D7322FB46CAD0081091F /* Textual in Frameworks */,
 				53BA5FA62FA8C8BF00E1B183 /* NobodyWho in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -73,7 +73,7 @@
 			name = "macos-starter-example";
 			packageProductDependencies = (
 				53BA5FA52FA8C8BF00E1B183 /* NobodyWho */,
-				5377D7312FB46CAD0081091F /* LLMStream */,
+				5377D7312FB46CAD0081091F /* Textual */,
 			);
 			productName = "macos-starter-example";
 			productReference = 53BA5F8D2FA8C82900E1B183 /* macos-starter-example.app */;
@@ -105,7 +105,7 @@
 			minimizedProjectReferenceProxies = 1;
 			packageReferences = (
 				53BA5FA42FA8C8BF00E1B183 /* XCRemoteSwiftPackageReference "nobodywho-swift" */,
-				5377D7302FB46CAD0081091F /* XCRemoteSwiftPackageReference "LLMStream" */,
+				5377D7302FB46CAD0081091F /* XCRemoteSwiftPackageReference "textual" */,
 			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = 53BA5F8E2FA8C82900E1B183 /* Products */;
@@ -352,12 +352,12 @@
 /* End XCConfigurationList section */
 
 /* Begin XCRemoteSwiftPackageReference section */
-		5377D7302FB46CAD0081091F /* XCRemoteSwiftPackageReference "LLMStream" */ = {
+		5377D7302FB46CAD0081091F /* XCRemoteSwiftPackageReference "textual" */ = {
 			isa = XCRemoteSwiftPackageReference;
-			repositoryURL = "https://github.com/synth-inc/LLMStream";
+			repositoryURL = "https://github.com/gonzalezreal/textual";
 			requirement = {
-				kind = upToNextMajorVersion;
-				minimumVersion = 1.0.0;
+				kind = upToNextMinorVersion;
+				minimumVersion = 0.5.0;
 			};
 		};
 		53BA5FA42FA8C8BF00E1B183 /* XCRemoteSwiftPackageReference "nobodywho-swift" */ = {
@@ -365,16 +365,16 @@
 			repositoryURL = "https://github.com/nobodywho-ooo/nobodywho-swift";
 			requirement = {
 				kind = upToNextMajorVersion;
-				minimumVersion = 6.0.0;
+				minimumVersion = 7.0.0;
 			};
 		};
 /* End XCRemoteSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
-		5377D7312FB46CAD0081091F /* LLMStream */ = {
+		5377D7312FB46CAD0081091F /* Textual */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = 5377D7302FB46CAD0081091F /* XCRemoteSwiftPackageReference "LLMStream" */;
-			productName = LLMStream;
+			package = 5377D7302FB46CAD0081091F /* XCRemoteSwiftPackageReference "textual" */;
+			productName = Textual;
 		};
 		53BA5FA52FA8C8BF00E1B183 /* NobodyWho */ = {
 			isa = XCSwiftPackageProductDependency;

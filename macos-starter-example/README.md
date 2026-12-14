@@ -69,4 +69,3 @@ Notes:
 
 - Most GGUF models will work, but some may fail due to formatting issues. Here are some [models](https://huggingface.co/NobodyWho/collections) we have made sure they work perfectly.
 - Models under 1 GB tend to run smoothly. As a general rule, the computer should have at least twice the available RAM as the model file size. Note that available RAM differs from total RAM — macos can reserves between 4–8 GB for the kernel and system processes.
-- Nobodywho library works offline, but LLMStream package uses a WKWebView that loads JavaScript from external CDNs (markdown-it, MathJax), which is why there is an entitlements file to enable network requests.
